@@ -15,3 +15,7 @@ showSidebarNavigation = false
 
 [server]
 headless = true
+
+[browser]
+# Do not send anonymous usage statistics to Streamlit.
+gatherUsageStats = false
