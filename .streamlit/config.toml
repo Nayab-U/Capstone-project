@@ -1,0 +1,21 @@
+# HELIOS dashboard theme (calm clinical palette; see app/helios_ui.py for the CSS layer).
+[theme]
+base = "light"
+primaryColor = "#0E7C7B"
+backgroundColor = "#F5F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+baseRadius = "0.75rem"
+borderColor = "#E3E8F0"
+showWidgetBorder = true
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[server]
+headless = true
+
+[browser]
+# Do not send anonymous usage statistics to Streamlit.
+gatherUsageStats = false
