@@ -1,10 +1,12 @@
-# Model card: HELIOS ICU risk models
+# Model card: ICU risk models
+
+*Health Real-World Evidence (RWE) Based AI-Powered Patient Journey Intelligence Platform*
 
 | | |
 |---|---|
 | **Models** | (1) Research models M1, M2, M3 and M3-nofreq: histogram gradient boosting (main) and L2 logistic regression, at 6, 12 and 24 h. (2) Dashboard calculators: gradient boosting on the latest values, at 2, 6, 12, 24 and 48 h. |
-| **Version** | v1.0, 2026-11-02. Specs frozen 2026-10-29 (`models/helios/final_specs.json`). |
-| **Developed by** | HELIOS capstone team (two-person data science capstone), October–November 2026 |
+| **Version** | v1.0, 2026-11-02. Specs frozen 2026-10-29 (`models/results/final_specs.json`). |
+| **Developed by** | Capstone team (two-person data science capstone), October–November 2026 |
 | **Code** | `src/models.py`, `src/experiments.py`, `src/dashboard_data.py` (scikit-learn 1.9) |
 | **Status** | **Research prototype. Not validated for clinical use.** |
 

@@ -1,4 +1,4 @@
-"""HELIOS clinical evidence dashboard.
+"""Patient Journey Intelligence Platform: clinical evidence dashboard.
 
 Run from the project root:  uv run streamlit run app/streamlit_app.py
 """
@@ -6,13 +6,13 @@ Run from the project root:  uv run streamlit run app/streamlit_app.py
 import streamlit as st
 
 st.set_page_config(
-    page_title="HELIOS · ICU early-trajectory evidence",
+    page_title="Patient Journey Intelligence · ICU evidence",
     page_icon="🫀",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-import helios_ui as ui  # noqa: E402  (after set_page_config)
+import dashboard_ui as ui  # noqa: E402  (after set_page_config)
 
 ui.setup_page()
 

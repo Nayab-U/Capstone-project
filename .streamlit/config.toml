@@ -1,4 +1,4 @@
-# HELIOS dashboard theme (calm clinical palette; see app/helios_ui.py for the CSS layer).
+# Dashboard theme (calm clinical palette; see app/dashboard_ui.py for the CSS layer).
 [theme]
 base = "light"
 primaryColor = "#0E7C7B"

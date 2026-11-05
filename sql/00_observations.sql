@@ -1,5 +1,5 @@
 -- Tidy view of every measurement: one row per patient, time and variable (NULLs dropped).
--- Input: the view `long` over data/processed/helios_long.parquet.
+-- Input: the view `long` over data/processed/long.parquet.
 -- Used by 02_first_values.sql and 03_windows.sql; src/sql_views.py creates it on connect.
 
 CREATE OR REPLACE VIEW observations AS

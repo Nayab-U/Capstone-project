@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-import helios_ui as ui
+import dashboard_ui as ui
 
 if not ui.data_ready():
     st.stop()

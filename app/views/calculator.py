@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 import shap
 import streamlit as st
 
-import helios_ui as ui
+import dashboard_ui as ui
 
 if not ui.data_ready():
     st.stop()
@@ -280,5 +280,5 @@ with results:
         )
         st.caption(
             "Scored once on the 3,967 test patients (set c), never used for training. "
-            "The calculator uses only the latest values; HELIOS found that trends add little."
+            "The calculator uses only the latest values; this project found that trends add little."
         )

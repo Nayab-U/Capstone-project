@@ -166,14 +166,14 @@ REFERENCE_RANGES = {
 MIN_STAY_DAYS = 2
 BIN_HOURS = 2
 
-# HELIOS design (frozen in docs/protocol.md; change it there first, as a dated deviation).
+# Study design (frozen in docs/protocol.md; change it there first, as a dated deviation).
 SQL_DIR = PROJECT_ROOT / "sql"
-LONG_PATH = PROCESSED_DIR / "helios_long.parquet"
-COHORT_PATH = PROCESSED_DIR / "helios_cohort.parquet"
-COHORT_FLOW_PATH = PROCESSED_DIR / "helios_cohort_flow.csv"
+LONG_PATH = PROCESSED_DIR / "long.parquet"
+COHORT_PATH = PROCESSED_DIR / "cohort.parquet"
+COHORT_FLOW_PATH = PROCESSED_DIR / "cohort_flow.csv"
 # Feature tables (one per landmark) and model results.
 FEATURES_DIR = PROCESSED_DIR / "features"
-RESULTS_DIR = MODELS_DIR / "helios"
+RESULTS_DIR = MODELS_DIR / "results"
 
 # Prediction time points in hours. Hour 48 is left out on purpose: everyone is alive at 48 h.
 LANDMARKS = [6, 12, 24]

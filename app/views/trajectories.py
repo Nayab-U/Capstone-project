@@ -4,7 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
 
-import helios_ui as ui
+import dashboard_ui as ui
 
 if not ui.data_ready():
     st.stop()

@@ -8,14 +8,14 @@ setup:          ## install everything the project needs
 
 reproduce:      ## rebuild everything from the raw CSVs: data, notebooks, dashboard (~2-3 h)
 	$(MAKE) cohort features dictionary
-	for nb in 02-HELIOS 03-HELIOS-models 04-HELIOS-test-results 05-HELIOS-drivers \
-	          06-HELIOS-timeline; do \
+	for nb in 02-cohort-eda 03-models 04-test-results 05-drivers \
+	          06-timeline; do \
 		uv run jupyter nbconvert --to notebook --execute --inplace \
 			--ExecutePreprocessor.timeout=-1 notebooks/$$nb.ipynb || exit 1; \
 	done
 	$(MAKE) dashboard-data
 
-cohort:         ## build the HELIOS cohort, flow table and train/test split
+cohort:         ## build the study cohort, flow table and train/test split
 	uv run python -m src.cohort
 
 features:       ## build the feature tables for every checkpoint (2-48 h)
@@ -27,7 +27,7 @@ dictionary:     ## regenerate docs/data_dictionary.md
 dashboard-data: ## prepare the dashboard tables and calculator models (after notebooks 03-06)
 	uv run python -m src.dashboard_data
 
-app:            ## open the HELIOS dashboard in the browser
+app:            ## open the dashboard in the browser
 	uv run streamlit run app/streamlit_app.py
 
 train:          ## train the model and save it to models/

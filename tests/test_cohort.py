@@ -1,4 +1,4 @@
-"""Tests for the HELIOS cohort, the train/test lock and the hour-T window rule.
+"""Tests for the study cohort, the train/test lock and the hour-T window rule.
 
 Run them all with:  uv run pytest   (or: make test)
 """
