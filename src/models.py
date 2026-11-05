@@ -1,4 +1,4 @@
-"""The model pipelines HELIOS compares (docs/protocol.md section 4).
+"""The model pipelines the study compares (docs/protocol.md section 4).
 
 Every model is a scikit-learn Pipeline, so imputation and scaling are fitted on training folds
 only. The same two algorithms are used for M1, M2 and M3, so differences between the models

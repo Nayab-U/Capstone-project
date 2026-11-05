@@ -1,4 +1,4 @@
-# HELIOS feature definitions
+# Feature definitions
 
 Built by `src/feature_engine.py` (`uv run python -m src.feature_engine`), one table per landmark in
 `data/processed/features/features_<T>h.parquet`, one row per patient in the cohort.

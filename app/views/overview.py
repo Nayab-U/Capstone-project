@@ -3,14 +3,14 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-import helios_ui as ui
+import dashboard_ui as ui
 
 if not ui.data_ready():
     st.stop()
 
 k = ui.meta()["kpis"]
 ui.hero(
-    "HELIOS · PhysioNet 2012 · 11,888 ICU stays",
+    "Health RWE Patient Journey Intelligence Platform · PhysioNet 2012 · 11,888 ICU stays",
     "Do early ICU trajectories add information beyond admission data?",
     "We compared three nested models at 6, 12 and 24 hours: what is known on arrival (M1), plus "
     "the "

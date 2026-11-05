@@ -1,6 +1,6 @@
 """Prepare everything the Streamlit dashboard shows, so the app only loads files.
 
-Writes models/helios/dashboard/:
+Writes models/results/dashboard/:
     calculator.joblib      risk-calculator models: (checkpoint, outcome, quick|detailed) -> pipeline
     meta.json              calculator inputs (labels, units, ranges, defaults, examples), KPIs
     *.parquet / *.csv      tables for the charts (timeline, importance, evidence, subgroups, ...)

@@ -1,4 +1,4 @@
-"""Shared figures for the HELIOS model notebooks (03 cross-validation, 04 test set)."""
+"""Shared figures for the model notebooks (03 cross-validation, 04 test set)."""
 
 import matplotlib.pyplot as plt
 import numpy as np

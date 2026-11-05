@@ -1,9 +1,9 @@
-"""Build the HELIOS cohort: who is in the study, why others are out, and the locked test set.
+"""Build the study cohort: who is in the study, why others are out, and the locked test set.
 
 Outputs (in data/processed/):
-    helios_long.parquet     cleaned long table, one row per patient per timestamp, all 12,000 stays
-    helios_cohort.parquet   one row per patient: descriptors, outcomes, exclusion reason, split
-    helios_cohort_flow.csv  number of patients left after each exclusion step
+    long.parquet     cleaned long table, one row per patient per timestamp, all 12,000 stays
+    cohort.parquet   one row per patient: descriptors, outcomes, exclusion reason, split
+    cohort_flow.csv  number of patients left after each exclusion step
 
 Both tables are checked with the pandera schemas in src/validate.py before they are saved.
 The flow table is built twice, in pandas and in DuckDB SQL (sql/01_cohort.sql), and the two

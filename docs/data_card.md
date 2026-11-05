@@ -1,4 +1,4 @@
-# Data card: PhysioNet/CinC Challenge 2012 as used in HELIOS
+# Data card: PhysioNet/CinC Challenge 2012 as used in this project
 
 | | |
 |---|---|
@@ -30,7 +30,7 @@ Variable-by-variable details (units, ranges, coverage): [data_dictionary.md](dat
 **PhysioNet released only stays of 48 hours or longer.** Every patient in this dataset was still in
 the ICU at 48 hours. Results apply to that group, not to all ICU admissions.
 
-## HELIOS cohort
+## Study cohort
 
 | Step | Patients |
 |---|---:|

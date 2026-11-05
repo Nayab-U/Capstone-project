@@ -1,6 +1,6 @@
--- HELIOS cohort flow table: patients left after each exclusion step (docs/protocol.md, section 2).
+-- Cohort flow table: patients left after each exclusion step (docs/protocol.md, section 2).
 --
--- Input: the view `long` over data/processed/helios_long.parquet
+-- Input: the view `long` over data/processed/long.parquet
 --        (one row per patient per timestamp, built by src/cohort.py).
 -- The age limit (18) and early window (6 h) must match MIN_AGE and LANDMARKS[0] in
 -- src/config.py; tests/test_cohort.py checks that this query and the pandas version agree.

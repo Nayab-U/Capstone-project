@@ -1,4 +1,4 @@
-"""Helpers for the HELIOS Week 1 EDA (notebooks/02-HELIOS.ipynb).
+"""Helpers for the Week 1 EDA (notebooks/02-cohort-eda.ipynb).
 
 Every function that looks at time-series data takes an hour limit and only uses rows recorded
 up to that hour, the same rule the models will follow at each landmark.

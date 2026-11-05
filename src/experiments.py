@@ -1,6 +1,6 @@
-"""Run HELIOS experiments: load data per landmark, tune, cross-validate, cache results.
+"""Run the experiments: load data per landmark, tune, cross-validate, cache results.
 
-Results are cached in models/helios/<name>.joblib, so notebooks re-run in seconds. Delete
+Results are cached in models/results/<name>.joblib, so notebooks re-run in seconds. Delete
 that folder to recompute everything from scratch.
 """
 

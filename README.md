@@ -1,4 +1,6 @@
-# HELIOS: Do early ICU trajectories add information beyond admission data?
+# Health Real-World Evidence (RWE) Based AI-Powered Patient Journey Intelligence Platform
+
+**Research question:** do early ICU trajectories add information beyond admission data?
 
 **An end-to-end, pre-registered study of 11,888 ICU stays (PhysioNet 2012).** It runs from raw files
 to a validated pipeline, a statistically careful comparison of nested models, and an interactive
@@ -6,7 +8,7 @@ clinical evidence dashboard.
 
 > ⚠️ Research prototype built on retrospective, de-identified data. **Not for clinical use.**
 
-![HELIOS dashboard: overview](reports/figures/dashboard/overview.png)
+![Dashboard: overview](reports/figures/dashboard/overview.png)
 
 ## The answer in 30 seconds
 
@@ -48,7 +50,7 @@ ICU teams watch patients' numbers change hour by hour. Many prediction projects 
 "admission" model with a "24-hour" model and conclude that time-series data helps. That comparison
 is flawed: the 24-hour model wins partly because it simply sees *newer* numbers.
 
-**HELIOS separates the two effects.** The goal is not the best possible mortality predictor. It is
+**This project separates the two effects.** The goal is not the best possible mortality predictor. It is
 to answer one well-defined question honestly:
 
 > **Do early patient trajectories add meaningful information about adverse outcomes beyond what is
@@ -128,12 +130,12 @@ flowchart LR
 
 | Step | Code | Notebook |
 |---|---|---|
-| Clean, validate, cohort, split | [src/preprocess.py](src/preprocess.py), [src/validate.py](src/validate.py), [src/cohort.py](src/cohort.py), [sql/](sql/) | [02-HELIOS](notebooks/02-HELIOS.ipynb) |
+| Clean, validate, cohort, split | [src/preprocess.py](src/preprocess.py), [src/validate.py](src/validate.py), [src/cohort.py](src/cohort.py), [sql/](sql/) | [02-cohort-eda](notebooks/02-cohort-eda.ipynb) |
 | Features | [src/feature_engine.py](src/feature_engine.py) | |
-| Models and evaluation | [src/models.py](src/models.py), [src/evaluate.py](src/evaluate.py), [src/experiments.py](src/experiments.py) | [03-HELIOS-models](notebooks/03-HELIOS-models.ipynb) |
-| Test-set verdict | | [04-HELIOS-test-results](notebooks/04-HELIOS-test-results.ipynb) |
-| Drivers and removal | [src/importance.py](src/importance.py) | [05-HELIOS-drivers](notebooks/05-HELIOS-drivers.ipynb) |
-| Prediction timeline | [src/timeline.py](src/timeline.py) | [06-HELIOS-timeline](notebooks/06-HELIOS-timeline.ipynb) |
+| Models and evaluation | [src/models.py](src/models.py), [src/evaluate.py](src/evaluate.py), [src/experiments.py](src/experiments.py) | [03-models](notebooks/03-models.ipynb) |
+| Test-set verdict | | [04-test-results](notebooks/04-test-results.ipynb) |
+| Drivers and removal | [src/importance.py](src/importance.py) | [05-drivers](notebooks/05-drivers.ipynb) |
+| Prediction timeline | [src/timeline.py](src/timeline.py) | [06-timeline](notebooks/06-timeline.ipynb) |
 | Dashboard | [src/dashboard_data.py](src/dashboard_data.py), [app/](app/) | |
 
 ## 5. Data cleaning and validation
@@ -150,7 +152,7 @@ flowchart LR
 
 ## 6. Exploratory data analysis
 
-All EDA uses the training set only ([notebook 02](notebooks/02-HELIOS.ipynb)).
+All EDA uses the training set only ([notebook 02](notebooks/02-cohort-eda.ipynb)).
 
 ![Trajectories by outcome, 0–24 h](reports/figures/eda_trajectories_0_24h.png)
 
@@ -187,7 +189,7 @@ Feature definitions: [docs/features.md](docs/features.md)
 ## 8. Modelling: from simple to tuned
 
 Every model is cross-validated on the training set (5-fold × 3 repeats, the same folds for every
-model so comparisons are paired). [Notebook 03](notebooks/03-HELIOS-models.ipynb).
+model so comparisons are paired). [Notebook 03](notebooks/03-models.ipynb).
 
 | Step | Model | CV AUROC (24 h) | Lesson |
 |---|---|---:|---|
@@ -255,7 +257,7 @@ SQL = pandas, decision rule, dashboard pages). Seeds are fixed, and heavy result
 
 ![Removing the top variable, one after another](reports/figures/feature_removal_curve.png)
 
-[Notebook 05](notebooks/05-HELIOS-drivers.ipynb) uses SHAP (summed per variable) on the main
+[Notebook 05](notebooks/05-drivers.ipynb) uses SHAP (summed per variable) on the main
 model, then removes variables **one after another**, re-ranking after each removal.
 
 | Removed (cumulative) | none | GCS | + BUN | + Age | + Resp. rate | + Urine | … 10 removed |
@@ -275,7 +277,7 @@ model that already has the latest values gains little from their trends.
 
 ## 11. Prediction timeline: how long to watch, what to predict
 
-*Exploratory extension after the main verdict.* [Notebook 06](notebooks/06-HELIOS-timeline.ipynb)
+*Exploratory extension after the main verdict.* [Notebook 06](notebooks/06-timeline.ipynb)
 
 ![Prediction timeline](reports/figures/prediction_timeline.png)
 
@@ -385,6 +387,8 @@ Step by step: `make cohort` → `make features` → run notebooks 02–06 → `m
 | [docs/features.md](docs/features.md) | exact feature definitions |
 | [docs/data_card.md](docs/data_card.md) | dataset summary, provenance, known issues |
 | [docs/model_card.md](docs/model_card.md) | intended use, performance, subgroups, limits |
+| [Project explained (PDF)](reports/Patient_Journey_Intelligence_project_explained.pdf) | plain-language guide to every step, for non-specialists |
+| [Slides (PDF)](reports/Patient_Journey_Intelligence_slides.pdf) · [Slides (PowerPoint)](reports/Patient_Journey_Intelligence_slides.pptx) | 15-slide presentation; the PowerPoint includes speaker notes |
 
 **Citation:** Silva I, Moody G, Scott DJ, Celi LA, Mark RG. *Predicting In-Hospital Mortality of ICU
 Patients: The PhysioNet/Computing in Cardiology Challenge 2012.* Computing in Cardiology 2012;39:245–248.

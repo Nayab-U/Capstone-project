@@ -1,4 +1,4 @@
-"""HELIOS feature engine: one feature table per landmark (6, 12, 24 h), one row per patient.
+"""Feature engine: one feature table per landmark (6, 12, 24 h), one row per patient.
 
 Every feature for landmark T uses only measurements recorded at or before hour T
 (tests/test_feature_engine.py checks this by changing everything after T).

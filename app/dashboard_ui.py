@@ -1,6 +1,6 @@
-"""Shared building blocks for the HELIOS dashboard: data loading, theme, and UI components.
+"""Shared building blocks for the dashboard: data loading, theme, and UI components.
 
-All data comes from models/helios/ (built by notebooks 03-06 and `python -m src.dashboard_data`).
+All data comes from models/results/ (built by notebooks 03-06 and `python -m src.dashboard_data`).
 The app never trains a model and never reads patient-level records except the test predictions.
 """
 
