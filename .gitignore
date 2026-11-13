@@ -141,3 +141,6 @@ images/*
 .claude/
 CLAUDE.md
 .dual-graph/
+
+# macOS
+.DS_Store
