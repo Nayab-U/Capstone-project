@@ -39,8 +39,7 @@ clinical evidence dashboard.
 12. [Dashboard](#12-dashboard)
 13. [Challenges and how we solved them](#13-challenges-and-how-we-solved-them)
 14. [Limitations and ethics](#14-limitations-and-ethics)
-15. [Reproduce it](#15-reproduce-it)
-16. [Repository map and documentation](#16-repository-map-and-documentation)
+
 
 ---
 
@@ -347,48 +346,6 @@ time, yellow **16%**, orange **37%** and red **49%**.
 - **Data handling:** data is never committed (`data/` and `models/` are git-ignored). The PhysioNet
   licence and citation apply.
 
-Model card: [docs/model_card.md](docs/model_card.md)
-
-## 15. Reproduce it
-
-You need [uv](https://docs.astral.sh/uv/) (see [TOOLS.md](TOOLS.md)).
-
-```bash
-uv sync --all-groups                 # install Python and every dependency
-# put clean_wide_outcomes_a.csv, _b.csv, _c.csv in data/raw/
-make reproduce                       # data → cohort → features → notebooks → dashboard (~2-3 h)
-make app                             # open the dashboard
-make test                            # 48 tests
-```
-
-The raw files are a wide CSV export of the PhysioNet 2012 sets a, b and c: one row per patient
-per timestamp, with outcomes joined.
-
-Step by step: `make cohort` → `make features` → run notebooks 02–06 → `make dashboard-data` →
-`make app`.
-
-## 16. Repository map and documentation
-
-```
-├── app/                  Streamlit dashboard (streamlit_app.py + views/)
-├── docs/                 protocol, data dictionary, features, model card, data card
-├── notebooks/            02 EDA · 03 models (CV) · 04 test set · 05 drivers · 06 timeline
-├── reports/figures/      figures and dashboard screenshots
-├── sql/                  DuckDB views: cohort, first values, time windows
-├── src/                  pipeline code (cleaning → features → models → evaluation → dashboard data)
-├── tests/                validation, leakage, SQL = pandas, evaluation, dashboard
-└── Makefile              one-line commands (make help)
-```
-
-| Document | Purpose |
-|---|---|
-| [docs/protocol.md](docs/protocol.md) | pre-registered analysis plan, decision rule, dated deviations |
-| [docs/data_dictionary.md](docs/data_dictionary.md) | every variable: meaning, unit, ranges, coverage |
-| [docs/features.md](docs/features.md) | exact feature definitions |
-| [docs/data_card.md](docs/data_card.md) | dataset summary, provenance, known issues |
-| [docs/model_card.md](docs/model_card.md) | intended use, performance, subgroups, limits |
-| [Project explained (PDF)](reports/Patient_Journey_Intelligence_project_explained.pdf) | plain-language guide to every step, for non-specialists |
-| [Slides (PDF)](reports/Patient_Journey_Intelligence_slides.pdf) · [Slides (PowerPoint)](reports/Patient_Journey_Intelligence_slides.pptx) | 15-slide presentation; the PowerPoint includes speaker notes |
 
 **Citation:** Silva I, Moody G, Scott DJ, Celi LA, Mark RG. *Predicting In-Hospital Mortality of ICU
 Patients: The PhysioNet/Computing in Cardiology Challenge 2012.* Computing in Cardiology 2012;39:245–248.
